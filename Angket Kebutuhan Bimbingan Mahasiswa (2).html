@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angket Kebutuhan Bimbingan Mahasiswa</title>
+<meta name="claude:search" content="Angket bimbingan dan konseling untuk mahasiswa dengan 20 pernyataan di empat bidang: pribadi, sosial, belajar, dan karier. Hasilnya berupa profil kebutuhan layanan beserta saran, tanpa login dan tanpa menyimpan data. Tampilannya seperti lembar angket kampus berwarna biru kobalt dengan sorotan kuning.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#FFFFFF;--ink:#101828;--mute:#4B5568;--line:#C9CFDB;--acc:#1D3BD1;--on:#FFFFFF;--hl:#FFE14D;--hlink:#101828;--panel:#F1F3F9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1120;--ink:#ECEEFB;--mute:#A3AAC4;--line:#2E3554;--acc:#8FA3FF;--on:#0E1120;--panel:#171B30}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1120;--ink:#ECEEFB;--mute:#A3AAC4;--line:#2E3554;--acc:#8FA3FF;--on:#0E1120;--panel:#171B30}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.55 "Instrument Sans",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Arial Narrow",sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800}
+h2{font-size:1.7rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 12px;max-width:60ch}
+.top{display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:28px;font-weight:600;font-size:.9rem}
+.hl{background:var(--hl);color:var(--hlink);padding:0 .15em}
+.mute{color:var(--mute)}
+.areas{margin:26px 0;border-top:2px solid var(--ink)}
+.areas div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.areas b{font-family:"Bricolage Grotesque",sans-serif}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--acc);color:var(--on);font-weight:600;padding:12px 22px;border-radius:3px;display:inline-block;margin:0 10px 8px 0}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.o{background:none;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.legend{background:var(--panel);padding:10px 14px;font-size:.88rem;margin:14px 0 6px;border-left:4px solid var(--acc)}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item p{margin-bottom:10px}
+.sc{display:flex;gap:8px}
+.sc button{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:44px;text-align:center;line-height:40px;border:2px solid var(--line);border-radius:3px;font-weight:600}
+.sc button:hover{border-color:var(--acc)}
+.sc button.s{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.sc button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prog{display:flex;gap:6px;margin:6px 0 20px}
+.prog i{flex:1;height:6px;background:var(--line)}
+.prog i.d{background:var(--acc)}
+.row{display:grid;grid-template-columns:5.5em 1fr 3.2em;gap:10px;align-items:center;margin:10px 0;font-weight:600}
+.track{height:22px;background:var(--panel);border:1px solid var(--line)}
+.track i{display:block;height:100%;background:var(--acc)}
+.row.top1 .track i{background:var(--hl);outline:2px solid var(--ink)}
+.det{border-top:2px solid var(--ink);padding:16px 0;margin-top:10px}
+.tag{font-size:.82rem;font-weight:600;border:1.5px solid var(--ink);padding:1px 8px;margin-left:8px;vertical-align:middle}
+ul{padding-left:20px;margin:8px 0 0}
+li{margin-bottom:5px}
+.help{border:2px solid var(--ink);padding:14px 16px;margin:20px 0;background:var(--hl);color:var(--hlink);font-size:.95rem}
+footer{margin-top:34px;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.tw{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}td.h{background:var(--hl);color:var(--hlink);font-weight:600}.send{border:2px solid var(--ink);padding:16px;margin:22px 0}.send label{display:block}
+@media (max-width:420px){.sc button{width:46px}.areas div{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var AREAS=[
+{k:"Pribadi",full:"Bidang pribadi",desc:"Mengenal diri, mengelola emosi dan motivasi",q:[
+"Aku sulit mengelola rasa cemas atau tertekan selama kuliah.",
+"Aku merasa kurang mengenal kekuatan dan kelemahan diriku.",
+"Aku mudah kehilangan motivasi di tengah semester.",
+"Aku kesulitan membagi waktu antara kuliah, organisasi, dan istirahat.",
+"Aku merasa sendirian saat menghadapi masalah pribadi."],
+tips:{r:["Pertahankan rutinitas yang sudah membuatmu stabil.","Catat satu hal yang kamu syukuri atau capai tiap minggu."],
+s:["Tulis jurnal singkat 5 menit tentang perasaanmu hari ini.","Susun jadwal mingguan yang memasukkan waktu istirahat.","Ceritakan bebanmu ke satu orang yang kamu percaya."],
+t:["Buat janji konsultasi dengan konselor kampus.","Kurangi komitmen yang tidak mendesak untuk sementara.","Jangan menunggu sampai terasa sangat berat untuk mencari bantuan."]}},
+{k:"Sosial",full:"Bidang sosial",desc:"Hubungan dengan teman, dosen, dan lingkungan kampus",q:[
+"Aku canggung berbicara atau berpendapat di kelas.",
+"Aku sulit menyesuaikan diri dengan teman sekelas atau lingkungan kampus.",
+"Aku bingung menghadapi konflik saat kerja kelompok.",
+"Aku sulit berkata “tidak” saat dimintai tolong padahal sedang kewalahan.",
+"Aku merasa sulit menjalin komunikasi dengan dosen atau senior."],
+tips:{r:["Kamu sudah nyaman bergaul. Coba bantu teman yang masih canggung.","Terus perluas jaringan lewat organisasi atau komunitas."],
+s:["Latih bicara di forum kecil dulu, misalnya satu pertanyaan per pertemuan.","Sepakati pembagian tugas tertulis di awal kerja kelompok.","Datangi jam konsultasi dosen dengan satu pertanyaan spesifik."],
+t:["Pertimbangkan konseling atau pelatihan keterampilan sosial.","Latih kalimat penolakan sopan, misalnya “Aku belum bisa, tapi bisa bantu minggu depan.”","Mulai dari satu teman dekat sebelum bergabung di kelompok besar."]}},
+{k:"Belajar",full:"Bidang belajar",desc:"Cara belajar, manajemen tugas, dan kecemasan ujian",q:[
+"Aku kesulitan memahami materi kuliah dengan cara belajarku sekarang.",
+"Aku sering menunda tugas sampai mendekati tenggat.",
+"Aku sulit berkonsentrasi saat belajar.",
+"Aku cemas berlebihan saat menghadapi ujian atau presentasi.",
+"Aku belum punya strategi belajar yang cocok untuk mengejar targetku."],
+tips:{r:["Strategi belajarmu sudah berjalan. Dokumentasikan yang paling efektif.","Coba bagikan caramu ke teman yang kesulitan."],
+s:["Coba teknik Pomodoro: 25 menit fokus, 5 menit jeda.","Pecah tugas besar jadi langkah kecil dengan tenggat sendiri.","Uji dirimu dengan latihan soal, bukan hanya membaca ulang."],
+t:["Konsultasikan strategi belajar dengan dosen PA atau konselor.","Mulai dari satu mata kuliah yang paling menantang.","Untuk cemas ujian, latih simulasi dan teknik napas sebelum masuk ruangan."]}},
+{k:"Karier",full:"Bidang karier",desc:"Arah jurusan, rencana setelah lulus, dan keterampilan kerja",q:[
+"Aku ragu apakah jurusanku sesuai dengan minat dan bakatku.",
+"Aku belum tahu pekerjaan apa saja yang bisa kutempuh setelah lulus.",
+"Aku belum punya rencana jelas untuk magang atau pengalaman kerja.",
+"Aku merasa belum punya keterampilan yang cukup untuk dunia kerja.",
+"Aku bingung memilih antara lanjut studi atau langsung bekerja."],
+tips:{r:["Arahmu sudah cukup jelas. Mulai kumpulkan portofolio.","Cari alumni yang bisa jadi tempat bertanya."],
+s:["Tulis tiga pekerjaan yang menarik bagimu lalu cari tahu syaratnya.","Ikut satu kegiatan atau proyek yang melatih keterampilan baru.","Ngobrol dengan alumni jurusanmu."],
+t:["Ikut konseling karier atau tes minat bakat di kampus.","Pilih satu langkah kecil bulan ini, misalnya melamar satu magang.","Bandingkan pilihan lanjut studi dan kerja dengan daftar untung rugi."]}}];
+var LBL=["Tidak sesuai","Kurang sesuai","Sesuai","Sangat sesuai"];
+var app=document.getElementById("app"),sec=0,ans=[];
+function e(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function hdr(){return '<div class="top"><span>Angket Bimbingan Mahasiswa</span><span>20 pernyataan</span></div>'}
+function home(){
+ sec=0;ans=[];if(unsub){unsub();unsub=null}
+ var h=hdr()+'<h1>Apa yang lagi <span class="hl">berat</span> di kuliahmu?</h1><p style="margin-top:18px">Angket ini membantumu melihat bidang mana yang paling butuh perhatian, dengan empat bidang yang biasa dipakai dalam layanan bimbingan dan konseling.</p><div class="areas">';
+ AREAS.forEach(function(a){h+='<div><b>'+a.k+'</b><span class="mute">'+a.desc+'</span></div>'});
+ h+='</div><p>Jawab sesuai kondisimu belakangan ini. Tidak ada jawaban benar atau salah. Sekitar 4 menit.</p><button class="btn" id="go">Mulai angket</button>'+
+ '<footer>Jawabanmu diproses di browser ini dan tidak dikirim ke mana pun kecuali kamu memilih mengirim hasilnya di akhir. Angket ini alat refleksi diri, bukan tes psikologi dan bukan diagnosis.</footer><div id="adm"></div>';
+ app.innerHTML=h;document.getElementById("go").onclick=page;adminLink();
+}
+function page(){
+ var a=AREAS[sec],h=hdr()+'<div class="prog">'+AREAS.map(function(_,i){return '<i class="'+(i<=sec?'d':'')+'"></i>'}).join("")+'</div>'+
+ '<div class="mute" style="font-weight:600">Bagian '+(sec+1)+' dari 4</div><h2>'+a.full+'</h2><p class="mute">'+a.desc+'</p>'+
+ '<div class="legend">1 = Tidak sesuai &nbsp; 2 = Kurang sesuai &nbsp; 3 = Sesuai &nbsp; 4 = Sangat sesuai</div>';
+ a.q.forEach(function(q,i){
+  var id=sec*5+i;
+  h+='<div class="item"><p>'+(i+1)+'. '+q+'</p><div class="sc" role="group" aria-label="Jawaban pernyataan '+(i+1)+'">';
+  for(var v=1;v<=4;v++)h+='<button data-i="'+id+'" data-v="'+v+'" aria-label="'+LBL[v-1]+'" class="'+(ans[id]===v?'s':'')+'">'+v+'</button>';
+  h+='</div></div>';
+ });
+ h+='<div style="margin-top:22px"><button class="btn" id="nx"'+(done()?'':' disabled')+'>'+(sec<3?'Lanjut':'Lihat hasil')+'</button>'+
+ '<button class="btn o" id="pv">'+(sec?'Kembali':'Batal')+'</button></div>';
+ app.innerHTML=h;
+ app.querySelectorAll(".sc button").forEach(function(b){b.onclick=function(){
+  var i=+b.dataset.i;ans[i]=+b.dataset.v;
+  b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"s":""});
+  document.getElementById("nx").disabled=!done();
+ }});
+ document.getElementById("nx").onclick=function(){if(!done())return;if(sec<3){sec++;page();window.scrollTo(0,0)}else{result();window.scrollTo(0,0)}};
+ document.getElementById("pv").onclick=function(){if(sec){sec--;page();window.scrollTo(0,0)}else home()};
+}
+function done(){for(var i=sec*5;i<sec*5+5;i++)if(!ans[i])return false;return true}
+function lvl(s){return s<=9?{n:"Rendah",t:"r"}:s<=14?{n:"Sedang",t:"s"}:{n:"Tinggi",t:"t"}}
+function result(){
+ var sc=AREAS.map(function(a,i){var s=0;for(var j=0;j<5;j++)s+=ans[i*5+j];return {a:a,s:s,l:lvl(s)}});
+ last=sc;var order=sc.slice().sort(function(x,y){return y.s-x.s}),mx=order[0].s;
+ var h=hdr()+'<h1>Profil kebutuhanmu</h1><p class="mute" style="margin-top:12px">Semakin panjang batang, semakin besar kebutuhan dukungan di bidang itu. Skor 5 sampai 20.</p><div style="margin:22px 0">';
+ sc.forEach(function(r){h+='<div class="row'+(r.s===mx?' top1':'')+'"><span>'+r.a.k+'</span><div class="track"><i style="width:'+((r.s-5)/15*100)+'%"></i></div><span>'+r.s+'</span></div>'});
+ h+='</div>';
+ var allLow=order[0].s<=9;
+ h+='<p>'+(allLow?'Keempat bidang berada di tingkat rendah. Kondisimu terlihat cukup stabil, jadi pertahankan dan tetap terbuka mencari dukungan bila situasi berubah.':'Bidang yang paling perlu perhatian saat ini adalah <span class="hl"><b>'+order[0].a.k+'</b></span>'+(order[1].s>=10&&order[1].s===order[0].s?', bersama '+order[1].a.k:'')+'. Mulai dari sana, lalu lihat bidang lain di bawah.')+'</p>';
+ order.forEach(function(r){
+  h+='<div class="det"><h3>'+r.a.full+'<span class="tag">'+r.l.n+'</span></h3><ul>'+r.a.tips[r.l.t].map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul></div>';
+ });
+ if(sc[0].l.t==="t"||ans[4]>=3)h+='<div class="help">Kalau perasaan ini sudah mengganggu keseharianmu, bicaralah dengan konselor atau psikolog. Layanan kesehatan jiwa Kemenkes bisa dihubungi lewat 119 ekstensi 8. Jika kamu merasa dalam bahaya, segera hubungi orang terdekat atau layanan darurat.</div>';
+ h+='<div id="sb"></div><div style="margin-top:20px"><button class="btn" id="rs">Ulangi angket</button></div>'+
+ '<footer>Hasil ini gambaran kecenderungan dari jawabanmu, bukan diagnosis. Konselor kampus bisa membantu membacanya bersama kamu. Jawabanmu hanya dikirim ke pengelola jika kamu memilih mengirimkannya.</footer>';
+ app.innerHTML=h;document.getElementById("rs").onclick=home;fillSend();
+}
+var last=null,DB=null,US=null,unsub=null,inAdmin=false;
+function adminLink(){var el=document.getElementById("adm");if(!el||!US)return;US.canEdit().then(function(ok){var e2=document.getElementById("adm");if(ok&&e2)e2.innerHTML='<p style="margin-top:14px"><a href="#admin" style="color:var(--acc);font-weight:600">Buka dashboard pengisi (khusus pengelola)</a></p>'}).catch(function(){})}
+function fillSend(){
+ var el=document.getElementById("sb");if(!el||!DB||!US||!last||el.dataset.d)return;el.dataset.d="1";
+ el.innerHTML='<div class="send"><b>Kirim hasil ke konselor?</b><p class="mute" style="margin:6px 0 10px">Opsional. Jika dikirim, pengelola angket bisa melihat nama akunmu, waktu pengisian, dan skor per bidang. Jawaban per butir tidak dikirim.</p><label><input type="checkbox" id="cs"> Saya setuju hasil ini dilihat pengelola angket.</label><div style="margin-top:10px"><button class="btn" id="sd" disabled>Kirim hasil</button></div><div id="sm" role="status"></div></div>';
+ var cs=document.getElementById("cs"),sd=document.getElementById("sd"),sm=document.getElementById("sm");
+ cs.onchange=function(){sd.disabled=!cs.checked};
+ sd.onclick=function(){
+  sd.disabled=true;
+  US.id().then(function(id){if(!id)throw new Error("noid");var s={};last.forEach(function(r){s[r.a.k]=r.s});return DB.collection("responses").doc(id).set({at:Date.now(),scores:s})})
+  .then(function(){sm.textContent="Terkirim. Terima kasih sudah mengisi."})
+  .catch(function(){sm.textContent="Gagal mengirim. Pastikan kamu masuk ke akun Claude dan punya akses mengisi, lalu coba lagi.";sd.disabled=false});
+ };
+}
+function admin(){
+ inAdmin=true;if(unsub){unsub();unsub=null}
+ app.innerHTML=hdr()+'<h1>Dashboard pengisi</h1><p id="am" class="mute" style="margin-top:12px">Memuat…</p><div id="at"></div><div style="margin-top:20px"><a class="btn o" href="#mulai">Kembali ke angket</a></div>';
+ var am=document.getElementById("am");
+ if(!DB||!US){am.textContent="Menunggu koneksi. Dashboard hanya tersedia jika halaman dibuka dari akun Claude pengelola.";return}
+ US.canEdit().then(function(ok){
+  if(!ok){am.textContent="Halaman ini khusus pengelola angket.";return}
+  var tm=setTimeout(function(){am.textContent="Data belum termuat. Coba muat ulang halaman."},10000);
+  unsub=DB.collection("responses").onSnapshot(function(s){clearTimeout(tm);draw(s.docs)},function(){clearTimeout(tm);am.textContent="Gagal memuat data."});
+ }).catch(function(){am.textContent="Gagal memeriksa akses."});
+}
+function draw(docs){
+ var am=document.getElementById("am"),at=document.getElementById("at");if(!am||!at)return;
+ if(!docs.length){am.textContent="Belum ada yang mengirim hasil.";at.innerHTML="";return}
+ var rows=docs.map(function(d){return{id:d.id,v:d.data()||{}}}).sort(function(a,b){return (b.v.at||0)-(a.v.at||0)});
+ US.profiles(rows.map(function(r){return r.id})).then(function(ps){
+  var K=AREAS.map(function(a){return a.k}),hi=K.map(function(k){return rows.filter(function(r){return r.v.scores&&r.v.scores[k]>=15}).length});
+  am.textContent=rows.length+" orang sudah mengirim hasil. Skor 15 ke atas (tinggi) ditandai kuning. Tinggi per bidang: "+K.map(function(k,i){return k+" "+hi[i]}).join(", ")+".";
+  var h='<div class="tw"><table><thead><tr><th>Nama akun</th><th>Waktu</th>'+K.map(function(k){return '<th>'+k+'</th>'}).join("")+'<th>Prioritas</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+   var sc=r.v.scores||{},nm=(ps[r.id]&&ps[r.id].name)||"Tanpa nama",best=K.slice().sort(function(a,b){return (sc[b]||0)-(sc[a]||0)})[0];
+   h+='<tr><td>'+esc(nm)+'</td><td>'+esc(r.v.at?new Date(r.v.at).toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"}):"-")+'</td>'+K.map(function(k){var s=sc[k];return '<td'+(s>=15?' class="h"':'')+'>'+esc(s==null?"-":s)+'</td>'}).join("")+'<td>'+esc(best)+'</td></tr>';
+  });
+  at.innerHTML=h+'</tbody></table></div>';
+ }).catch(function(){am.textContent="Gagal memuat nama pengisi."});
+}
+function route(){if(location.hash==="#admin")admin();else if(inAdmin){inAdmin=false;if(unsub){unsub();unsub=null}home()}}
+function ready(){if(document.getElementById("adm"))adminLink();if(document.getElementById("sb"))fillSend();if(location.hash==="#admin"&&!unsub)admin()}
+if(typeof claude!=="undefined"){
+ claude.use("db").then(function(d){DB=d;ready()}).catch(function(){});
+ claude.use("user").then(function(u){US=u;ready()}).catch(function(){});
+}
+window.addEventListener("hashchange",route);
+if(location.hash==="#admin")admin();else home();
+</script>
+</body>
+</html>
